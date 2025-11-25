@@ -1,3 +1,4 @@
+"""Core functionality for macro automation."""
 from .macro_recorder import MacroRecorder
 from .macro_player import MacroPlayer
 from .macro_manager import MacroManager

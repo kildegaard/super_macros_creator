@@ -80,10 +80,11 @@ feather_macro_for_load_data/
 
 ## Notes
 
-- Macros are stored in `data/macros.json`
+- Macros are stored in `data/macros.json` (created automatically on first use)
 - The application requires administrator privileges for global hotkeys on Windows
 - Clipboard operations are detected via monitoring, which may have slight delays
 - Mouse movements are recorded continuously during recording
+- All timestamps are relative to the recording start time
 
 ## Future Enhancements
 

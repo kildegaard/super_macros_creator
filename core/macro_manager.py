@@ -29,8 +29,14 @@ class MacroManager:
                     macro_data['name']: Macro.from_dict(macro_data)
                     for macro_data in data.get('macros', [])
                 }
-        except (json.JSONDecodeError, KeyError, Exception) as e:
-            print(f"Error loading macros: {e}")
+        except json.JSONDecodeError as e:
+            print(f"Error parsing macros JSON: {e}")
+            self._macros = {}
+        except KeyError as e:
+            print(f"Error loading macro data structure: {e}")
+            self._macros = {}
+        except Exception as e:
+            print(f"Unexpected error loading macros: {e}")
             self._macros = {}
     
     def save_macros(self):

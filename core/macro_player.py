@@ -85,11 +85,11 @@ class MacroPlayer:
                     
                     # Wait until action timestamp
                     if action != self.current_macro.actions[0]:
-                        prev_action = self.current_macro.actions[
-                            self.current_macro.actions.index(action) - 1
-                        ]
+                        action_index = self.current_macro.actions.index(action)
+                        prev_action = self.current_macro.actions[action_index - 1]
                         wait_time = action['timestamp'] - prev_action['timestamp']
-                        if wait_time > 0:
+                        # Ensure wait_time is non-negative and reasonable
+                        if wait_time > 0 and wait_time < 3600:  # Max 1 hour wait
                             time.sleep(wait_time)
                     
                     # Execute action

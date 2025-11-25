@@ -195,6 +195,7 @@ class MacroRecorder:
         while self.is_recording:
             try:
                 current_clipboard = pyperclip.paste()
+                # Only record if content changed and is not empty
                 if current_clipboard != self.last_clipboard_content and current_clipboard:
                     timestamp = self._get_timestamp()
                     # Record clipboard change (could be copy or paste)
@@ -209,8 +210,9 @@ class MacroRecorder:
                     
                     if self.on_action_callback:
                         self.on_action_callback(action)
-            except Exception:
-                pass
+            except Exception as e:
+                # Log error but continue monitoring
+                print(f"Clipboard monitoring error: {e}")
             
             time.sleep(0.1)  # Check clipboard every 100ms
 
